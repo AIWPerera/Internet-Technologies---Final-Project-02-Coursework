@@ -1,0 +1,92 @@
+
+/* ===== GENERAL STYLES ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== NAVBAR ===== */
+
+.navbar {
+    padding: 18px 0;
+}
+
+.navbar-brand {
+    font-size: 25px;
+}
+
+/* ===== HOME SECTION ===== */
+
+.home-section {
+    flex: 1;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+
+    background: linear-gradient(135deg, #102a43, #243b55, #334e68);
+}
+
+/* ===== PORTAL CARDS ===== */
+
+.portal-card {
+    background-color: white;
+    padding: 40px 30px;
+    border-radius: 15px;
+    min-height: 250px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+
+    transition: 0.3s;
+}
+
+.portal-card:hover {
+    transform: translateY(-8px);
+}
+
+.portal-card h2 {
+    color: #102a43;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.portal-card p {
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.portal-card .btn {
+    padding: 12px;
+    border-radius: 8px;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    margin-top: auto;
+    padding: 20px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 768px) {
+
+    .home-section {
+        padding: 40px 15px;
+    }
+
+    .portal-card {
+        padding: 30px 20px;
+    }
+
+}
