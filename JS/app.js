@@ -29,16 +29,22 @@ let sriLankanLocations = [
 
 function loadBusLocations() {
 
+    let fromDropdown = document.getElementById("fromLocation");
+    let toDropdown = document.getElementById("toLocation");
+
     fetch(baseUrl + "/GetBusLocations")
 
         .then(function(response) {
+
+            if (!response.ok) {
+                throw new Error("Unable to load locations");
+            }
+
             return response.json();
+
         })
 
         .then(function(data) {
-
-            let fromDropdown = document.getElementById("fromLocation");
-            let toDropdown = document.getElementById("toLocation");
 
             let addedLocations = [];
 
@@ -46,13 +52,13 @@ function loadBusLocations() {
 
                 let location = data[i];
 
-                let isSriLankanLocation = false;
+                let locationName = location.locationName.trim();
 
-                // CHECK SRI LANKAN LOCATIONS
+                let isSriLankanLocation = false;
 
                 for (let j = 0; j < sriLankanLocations.length; j++) {
 
-                    if (location.locationName == sriLankanLocations[j]) {
+                    if (locationName == sriLankanLocations[j]) {
                         isSriLankanLocation = true;
                     }
 
@@ -60,26 +66,22 @@ function loadBusLocations() {
 
                 let locationExists = false;
 
-                // CHECK DUPLICATE LOCATIONS
-
                 for (let k = 0; k < addedLocations.length; k++) {
 
-                    if (addedLocations[k] == location.locationName) {
+                    if (addedLocations[k] == locationName) {
                         locationExists = true;
                     }
 
                 }
 
-                // ADD LOCATIONS TO DROPDOWNS
-
                 if (isSriLankanLocation == true && locationExists == false) {
 
-                    addedLocations.push(location.locationName);
+                    addedLocations.push(locationName);
 
                     let option1 = document.createElement("option");
 
                     option1.value = location.locationId;
-                    option1.text = location.locationName;
+                    option1.text = locationName;
 
                     fromDropdown.appendChild(option1);
 
@@ -87,7 +89,7 @@ function loadBusLocations() {
                     let option2 = document.createElement("option");
 
                     option2.value = location.locationId;
-                    option2.text = location.locationName;
+                    option2.text = locationName;
 
                     toDropdown.appendChild(option2);
 
@@ -95,7 +97,7 @@ function loadBusLocations() {
 
             }
 
-            console.log("Sri Lankan bus locations loaded successfully");
+            console.log("Locations loaded:", addedLocations);
 
         })
 
@@ -108,13 +110,125 @@ function loadBusLocations() {
 }
 
 
+
+// SEARCH BUSES
+
+function searchBuses(from, to, date) {
+
+    let resultsDiv = document.getElementById("busSearchResults");
+
+    resultsDiv.innerHTML =
+        "<p class='text-center'>Searching buses...</p>";
+
+
+    let searchUrl = baseUrl +
+        "/searchBus2?fromLocation=" + from +
+        "&toLocation=" + to +
+        "&travelDate=" + encodeURIComponent(date);
+
+
+    console.log("Search URL:", searchUrl);
+
+
+    fetch(searchUrl)
+
+        .then(function(response) {
+
+            if (!response.ok) {
+                throw new Error("Bus search failed");
+            }
+
+            return response.json();
+
+        })
+
+        .then(function(data) {
+
+            console.log("Bus Search Results:", data);
+
+            resultsDiv.innerHTML = "";
+
+
+            if (data.length == 0) {
+
+                resultsDiv.innerHTML =
+                    "<p class='text-center'>No buses available for this route and date.</p>";
+
+            } else {
+
+                for (let i = 0; i < data.length; i++) {
+
+                    let bus = data[i];
+
+                    let busCard = document.createElement("div");
+
+                    busCard.className = "col-md-6 col-lg-4 mb-4";
+
+
+                    busCard.innerHTML =
+
+                        "<div class='card h-100 shadow-sm p-3'>" +
+
+                        "<h5>" + bus.busName + "</h5>" +
+
+                        "<p><strong>Vehicle:</strong> " +
+                        bus.busVehicleNo + "</p>" +
+
+                        "<p><strong>From:</strong> " +
+                        bus.fromLocationName + "</p>" +
+
+                        "<p><strong>To:</strong> " +
+                        bus.toLocationName + "</p>" +
+
+                        "<p><strong>Operator:</strong> " +
+                        bus.vendorName + "</p>" +
+
+                        "<p><strong>Departure:</strong> " +
+                        bus.departureTime + "</p>" +
+
+                        "<p><strong>Arrival:</strong> " +
+                        bus.arrivalTime + "</p>" +
+
+                        "<p><strong>Available Seats:</strong> " +
+                        bus.availableSeats + "</p>" +
+
+                        "<h5 class='text-primary'>Rs. " +
+                        bus.price + "</h5>" +
+
+                        "<button class='btn btn-primary' disabled>" +
+                        "Select Seats</button>" +
+
+                        "</div>";
+
+
+                    resultsDiv.appendChild(busCard);
+
+                }
+
+            }
+
+        })
+
+        .catch(function(error) {
+
+            console.log("Bus search error:", error);
+
+            resultsDiv.innerHTML =
+                "<p class='text-center text-danger'>" +
+                "Unable to search buses. Please try again.</p>";
+
+        });
+
+}
+
+
+
 // BUS SEARCH FORM
 
 document.getElementById("busSearchForm").addEventListener("submit", function(event) {
 
-    // PREVENT PAGE RELOAD
-
     event.preventDefault();
+
 
     let fromLocation = document.getElementById("fromLocation").value;
 
@@ -123,25 +237,31 @@ document.getElementById("busSearchForm").addEventListener("submit", function(eve
     let travelDate = document.getElementById("travelDate").value;
 
 
-    // CHECK SAME LOCATION
+    if (fromLocation == "" || toLocation == "" || travelDate == "") {
 
-    if (fromLocation == toLocation) {
+        alert("Please select all search details!");
+
+    }
+
+    else if (fromLocation == toLocation) {
 
         alert("Starting point and destination cannot be the same!");
 
-    } else {
+    }
 
-        console.log("From Location:", fromLocation);
+    else {
 
-        console.log("To Location:", toLocation);
+        searchBuses(fromLocation, toLocation, travelDate);
 
-        console.log("Travel Date:", travelDate);
 
-        alert("Search form submitted successfully!");
+        document.getElementById("busResultsSection").scrollIntoView({
+            behavior: "smooth"
+        });
 
     }
 
 });
+
 
 
 // PAGE LOAD
