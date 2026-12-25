@@ -1,5 +1,10 @@
 
-/* ===== GENERAL STYLES ===== */
+/* =====================================
+   BUSGO - BUS BOOKING SYSTEM
+   ===================================== */
+
+
+/* GENERAL */
 
 * {
     margin: 0;
@@ -8,85 +13,287 @@
 }
 
 body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
     font-family: Arial, sans-serif;
+    background-color: #f5f7fb;
+    color: #26384f;
 }
 
-/* ===== NAVBAR ===== */
+
+/* NAVBAR */
 
 .navbar {
-    padding: 18px 0;
+    background-color: #071a35;
+    padding: 17px 0;
 }
 
 .navbar-brand {
-    font-size: 25px;
+    color: white;
+    letter-spacing: 1px;
 }
 
-/* ===== HOME SECTION ===== */
-
-.home-section {
-    flex: 1;
-    min-height: 600px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 60px 20px;
-
-    background: linear-gradient(135deg, #102a43, #243b55, #334e68);
+.navbar-brand span {
+    color: #438cff;
 }
 
-/* ===== PORTAL CARDS ===== */
-
-.portal-card {
-    background-color: white;
-    padding: 40px 30px;
-    border-radius: 15px;
-    min-height: 250px;
-
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-
+.nav-link {
+    color: #dce5f2 !important;
+    margin: 0 10px;
+    font-size: 15px;
     transition: 0.3s;
 }
 
-.portal-card:hover {
-    transform: translateY(-8px);
+.nav-link:hover,
+.nav-link.active {
+    color: #ffffff !important;
 }
 
-.portal-card h2 {
-    color: #102a43;
+.navbar .btn {
+    padding: 10px 22px;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+
+/* HERO SECTION */
+
+.bus-hero {
+    background: linear-gradient(
+        120deg,
+        #071a35,
+        #102d55,
+        #164477
+    );
+
+    padding: 90px 0 80px;
+    min-height: 560px;
+}
+
+.hero-label {
+    color: #63a5ff;
+    font-size: 13px;
     font-weight: bold;
-    margin-bottom: 15px;
+    letter-spacing: 3px;
 }
 
-.portal-card p {
-    color: #555;
-    margin-bottom: 25px;
+.hero-title {
+    color: white;
+    font-size: 55px;
+    font-weight: bold;
+    line-height: 1.2;
 }
 
-.portal-card .btn {
-    padding: 12px;
+.hero-title span {
+    color: #63a5ff;
+}
+
+.hero-description {
+    color: #d1dced;
+    font-size: 18px;
+    max-width: 550px;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+
+/* SEARCH BOX */
+
+.search-box {
+    background: white;
+    padding: 32px;
+    border-radius: 14px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+}
+
+.search-box h4 {
+    color: #102d55;
+    font-weight: bold;
+}
+
+.search-box .form-label {
+    font-weight: 600;
+    color: #26384f;
+}
+
+.search-box .form-control,
+.search-box .form-select {
+    padding: 13px;
+    border: 1px solid #dce2eb;
     border-radius: 8px;
 }
 
-/* ===== FOOTER ===== */
-
-footer {
-    margin-top: auto;
-    padding: 20px;
+.search-box .form-control:focus,
+.search-box .form-select:focus {
+    border-color: #438cff;
+    box-shadow: 0 0 0 3px rgba(67, 140, 255, 0.12);
 }
 
-/* ===== RESPONSIVE DESIGN ===== */
+.search-btn {
+    padding: 13px;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+
+/* FEATURES SECTION */
+
+.features-section {
+    padding: 85px 0;
+    background-color: #f5f7fb;
+}
+
+.section-label {
+    color: #438cff;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-title {
+    color: #102d55;
+    font-size: 34px;
+    font-weight: bold;
+}
+
+.section-description {
+    color: #758195;
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+
+/* FEATURE CARDS */
+
+.feature-card {
+    background: #ffffff;
+    padding: 30px 25px;
+    border-radius: 14px;
+    min-height: 180px;
+    height: 100%;
+
+    border: 1px solid #edf0f5;
+
+    box-shadow: 0 4px 20px rgba(20, 40, 70, 0.06);
+
+    transition: 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 10px 28px rgba(20, 40, 70, 0.10);
+}
+
+.feature-card h5 {
+    font-size: 21px;
+    font-weight: 600;
+    color: #142b49;
+    margin-bottom: 14px;
+}
+
+.feature-card p {
+    font-size: 16px;
+    color: #687586;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+
+/* FOOTER */
+
+footer {
+    background-color: #071a35;
+    color: #d1dced;
+    padding: 40px 0;
+}
+
+.footer-logo {
+    color: white;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.footer-logo span {
+    color: #438cff;
+}
+
+footer p {
+    color: #aab9ce;
+}
+
+.footer-line {
+    width: 100%;
+    height: 1px;
+    background-color: #263d5d;
+    margin: 25px 0;
+}
+
+footer small {
+    color: #91a2ba;
+}
+
+
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 768px) {
 
-    .home-section {
-        padding: 40px 15px;
+    .bus-hero {
+        padding: 60px 0;
     }
 
-    .portal-card {
-        padding: 30px 20px;
+    .hero-title {
+        font-size: 38px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .search-box {
+        padding: 22px;
+    }
+
+    .features-section {
+        padding: 60px 0;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .feature-card {
+        min-height: auto;
+        padding: 25px 22px;
+    }
+
+}
+
+/* BUS IMAGE SLIDESHOW */
+
+#busSlideshow {
+    min-height: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.slideshow-image {
+    width: 100%;
+    height: 100%;
+    min-height: 390px;
+    object-fit: cover;
+}
+
+#busSlideshow .carousel-inner,
+#busSlideshow .carousel-item {
+    height: 100%;
+}
+
+@media (max-width: 991px) {
+
+    .slideshow-image {
+        min-height: 300px;
+        max-height: 350px;
     }
 
 }
