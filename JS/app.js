@@ -1,32 +1,23 @@
-// BUSGO - BUS BOOKING SYSTEM
+
 const baseUrl = "https://projectapi.gerasim.in/api/BusBooking";
 
 
-// SRI LANKAN LOCATIONS
+// LOCATIONS
 
 let sriLankanLocations = [
     "Colombo Fort",
     "Kandy",
-    "Makumbura",
-    "Matara",
     "Galle",
+    "Matara",
     "Negombo",
     "Anuradhapura",
-    "Jaffna",
-    "Trincomalee",
-    "Batticaloa",
-    "Ella",
     "Badulla",
-    "Nuwara Eliya",
-    "Kurunegala",
-    "Ratnapura"
+    "Jaffna"
 ];
 
 
 // STORE BUS SEARCH RESULTS
-
 let busSearchData = [];
-
 
 // LOAD BUS LOCATIONS
 
@@ -51,12 +42,13 @@ function loadBusLocations() {
 
             let addedLocations = [];
 
+            fromDropdown.innerHTML = '<option value="">Select Location</option>';
+            toDropdown.innerHTML = '<option value="">Select Location</option>';
+
             for (let i = 0; i < data.length; i++) {
 
                 let location = data[i];
-
                 let locationName = location.locationName.trim();
-
                 let isSriLankanLocation = false;
 
                 for (let j = 0; j < sriLankanLocations.length; j++) {
@@ -64,7 +56,6 @@ function loadBusLocations() {
                     if (locationName == sriLankanLocations[j]) {
                         isSriLankanLocation = true;
                     }
-
                 }
 
                 let locationExists = false;
@@ -74,7 +65,6 @@ function loadBusLocations() {
                     if (addedLocations[k] == locationName) {
                         locationExists = true;
                     }
-
                 }
 
                 if (isSriLankanLocation == true && locationExists == false) {
@@ -99,16 +89,55 @@ function loadBusLocations() {
                 }
 
             }
-
             console.log("Locations loaded:", addedLocations);
 
         })
 
         .catch(function(error) {
-
             console.log("Error loading locations:", error);
 
         });
+
+}
+
+
+
+// REMOVE DUPLICATE BUSES
+
+function removeDuplicateBuses(data) {
+
+    let uniqueBuses = [];
+
+    for (let i = 0; i < data.length; i++) {
+
+        let bus = data[i];
+        let duplicate = false;
+
+        for (let j = 0; j < uniqueBuses.length; j++) {
+
+            let oldBus = uniqueBuses[j];
+
+            if (
+                String(bus.busVehicleNo).trim().toLowerCase() == String(oldBus.busVehicleNo).trim().toLowerCase()
+                &&
+                String(bus.fromLocationName).trim().toLowerCase() == String(oldBus.fromLocationName).trim().toLowerCase()
+                &&
+                String(bus.toLocationName).trim().toLowerCase() == String(oldBus.toLocationName).trim().toLowerCase()
+                &&
+                String(bus.departureTime).trim() == String(oldBus.departureTime).trim()
+                &&
+                String(bus.arrivalTime).trim() == String(oldBus.arrivalTime).trim()
+            ) {
+                duplicate = true;
+                break;
+            }
+        }
+
+        if (duplicate == false) {
+            uniqueBuses.push(bus);
+        }
+    }
+    return uniqueBuses;
 
 }
 
@@ -147,16 +176,17 @@ function searchBuses(from, to, date) {
 
         .then(function(data) {
 
-            console.log("Bus Search Results:", data);
+            console.log("Original Bus Search Results:", data);
 
             resultsDiv.innerHTML = "";
 
-            // SAVE BUS SEARCH RESULTS
+            // Remove duplicate buses
+            busSearchData = removeDuplicateBuses(data);
 
-            busSearchData = data;
+            console.log("Unique Bus Results:", busSearchData);
 
 
-            if (data.length == 0) {
+            if (busSearchData.length == 0) {
 
                 resultsDiv.innerHTML =
                     "<p class='text-center'>No buses available for this route and date.</p>";
@@ -165,14 +195,13 @@ function searchBuses(from, to, date) {
 
             else {
 
-                for (let i = 0; i < data.length; i++) {
+                for (let i = 0; i < busSearchData.length; i++) {
 
-                    let bus = data[i];
+                    let bus = busSearchData[i];
 
                     let busCard = document.createElement("div");
 
                     busCard.className = "col-md-6 col-lg-4 mb-4";
-
 
                     busCard.innerHTML =
 
@@ -206,17 +235,15 @@ function searchBuses(from, to, date) {
 
                         "<button class='btn btn-primary select-seat-btn' " +
                         "onclick='goToSeats(" + i + ")'>" +
+
                         "Select Seats</button>" +
 
                         "</div>";
 
 
                     resultsDiv.appendChild(busCard);
-
                 }
-
             }
-
         })
 
         .catch(function(error) {
@@ -239,53 +266,49 @@ function goToSeats(index) {
 
     let selectedBus = busSearchData[index];
 
+    if (!selectedBus) {
+        alert("Please select a valid bus!");
+        return;
+    }
     localStorage.setItem("selectedBus", JSON.stringify(selectedBus));
-
     window.location.href = "passenger/buses.html";
 
 }
 
 
-
 // BUS SEARCH FORM
 
-document.getElementById("busSearchForm").addEventListener("submit", function(event) {
+document.getElementById("busSearchForm")
+    .addEventListener("submit", function(event) {
 
-    event.preventDefault();
+        event.preventDefault();
 
-    let fromLocation = document.getElementById("fromLocation").value;
-
-    let toLocation = document.getElementById("toLocation").value;
-
-    let travelDate = document.getElementById("travelDate").value;
+        let fromLocation =document.getElementById("fromLocation").value;
+        let toLocation =document.getElementById("toLocation").value;
+        let travelDate =document.getElementById("travelDate").value;
 
 
-    if (fromLocation == "" || toLocation == "" || travelDate == "") {
+        if (
+            fromLocation == "" ||
+            toLocation == "" ||
+            travelDate == ""
+        ) {
+            alert("Please select all search details!");
+        }
 
-        alert("Please select all search details!");
+        else if (fromLocation == toLocation) {
+            alert("Starting point and destination cannot be the same!");
+        }
 
-    }
-
-    else if (fromLocation == toLocation) {
-
-        alert("Starting point and destination cannot be the same!");
-
-    }
-
-    else {
-
-        searchBuses(fromLocation, toLocation, travelDate);
-
-        document.getElementById("busResultsSection").scrollIntoView({
-            behavior: "smooth"
-        });
-
-    }
-
-});
+        else {
+            searchBuses(fromLocation, toLocation, travelDate);
+            document.getElementById("busResultsSection").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+    });
 
 
 
 // PAGE LOAD
-
 loadBusLocations();
