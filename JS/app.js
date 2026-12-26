@@ -121,6 +121,8 @@ function searchBuses(from, to, date) {
         "<p class='text-center'>Searching buses...</p>";
 
 
+    // SEARCHBUS2 API
+
     let searchUrl = baseUrl +
         "/searchBus2?fromLocation=" + from +
         "&toLocation=" + to +
@@ -149,12 +151,16 @@ function searchBuses(from, to, date) {
             resultsDiv.innerHTML = "";
 
 
+            // CHECK BUS RESULTS
+
             if (data.length == 0) {
 
                 resultsDiv.innerHTML =
                     "<p class='text-center'>No buses available for this route and date.</p>";
 
-            } else {
+            }
+
+            else {
 
                 for (let i = 0; i < data.length; i++) {
 
@@ -164,6 +170,8 @@ function searchBuses(from, to, date) {
 
                     busCard.className = "col-md-6 col-lg-4 mb-4";
 
+
+                    // BUS CARD DETAILS
 
                     busCard.innerHTML =
 
