@@ -1,6 +1,4 @@
-
 // BUSGO - BUS BOOKING SYSTEM
-
 const baseUrl = "https://projectapi.gerasim.in/api/BusBooking";
 
 
@@ -23,6 +21,11 @@ let sriLankanLocations = [
     "Kurunegala",
     "Ratnapura"
 ];
+
+
+// STORE BUS SEARCH RESULTS
+
+let busSearchData = [];
 
 
 // LOAD BUS LOCATIONS
@@ -121,8 +124,6 @@ function searchBuses(from, to, date) {
         "<p class='text-center'>Searching buses...</p>";
 
 
-    // SEARCHBUS2 API
-
     let searchUrl = baseUrl +
         "/searchBus2?fromLocation=" + from +
         "&toLocation=" + to +
@@ -150,8 +151,10 @@ function searchBuses(from, to, date) {
 
             resultsDiv.innerHTML = "";
 
+            // SAVE BUS SEARCH RESULTS
 
-            // CHECK BUS RESULTS
+            busSearchData = data;
+
 
             if (data.length == 0) {
 
@@ -170,8 +173,6 @@ function searchBuses(from, to, date) {
 
                     busCard.className = "col-md-6 col-lg-4 mb-4";
 
-
-                    // BUS CARD DETAILS
 
                     busCard.innerHTML =
 
@@ -203,7 +204,8 @@ function searchBuses(from, to, date) {
                         "<h5 class='text-primary'>Rs. " +
                         bus.price + "</h5>" +
 
-                        "<button class='btn btn-primary' disabled>" +
+                        "<button class='btn btn-primary select-seat-btn' " +
+                        "onclick='goToSeats(" + i + ")'>" +
                         "Select Seats</button>" +
 
                         "</div>";
@@ -231,12 +233,25 @@ function searchBuses(from, to, date) {
 
 
 
+// GO TO SEAT SELECTION PAGE
+
+function goToSeats(index) {
+
+    let selectedBus = busSearchData[index];
+
+    localStorage.setItem("selectedBus", JSON.stringify(selectedBus));
+
+    window.location.href = "passenger/buses.html";
+
+}
+
+
+
 // BUS SEARCH FORM
 
 document.getElementById("busSearchForm").addEventListener("submit", function(event) {
 
     event.preventDefault();
-
 
     let fromLocation = document.getElementById("fromLocation").value;
 
@@ -260,7 +275,6 @@ document.getElementById("busSearchForm").addEventListener("submit", function(eve
     else {
 
         searchBuses(fromLocation, toLocation, travelDate);
-
 
         document.getElementById("busResultsSection").scrollIntoView({
             behavior: "smooth"
